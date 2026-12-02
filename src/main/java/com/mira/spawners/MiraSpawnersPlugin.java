@@ -12,7 +12,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public final class MiraSpawnersPlugin extends JavaPlugin {
+public class MiraSpawnersPlugin extends JavaPlugin {
     private static final int HARD_MAX_SPAWNER_STACK = 64;
 
     private MiraCore core;
@@ -28,6 +28,7 @@ public final class MiraSpawnersPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        ValkyriaDataMigration.migrate(this, "MiraSpawners");
         saveDefaultConfig();
 
         core = MiraCoreProvider.require();
@@ -42,7 +43,7 @@ public final class MiraSpawnersPlugin extends JavaPlugin {
         api = new MiraSpawnersApiImpl(this, spawnerItems, mobStacks);
         SpawnerSplitGui splitGui = new SpawnerSplitGui(this, spawnerData, spawnerItems);
 
-        core.modules().register(this, "MiraSpawners");
+        core.modules().register(this, "ValkyriaSpawners");
         core.services().register(MiraSpawnersApi.class, api);
 
         getServer().getPluginManager().registerEvents(new SpawnerListener(this, core, spawnerData, spawnerItems, mobStacks), this);
@@ -55,7 +56,7 @@ public final class MiraSpawnersPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new SpawnerFeatureCommandListener(this, analytics, splitGui), this);
 
         MiraSpawnersCommand command = new MiraSpawnersCommand(this, core, spawnerItems, mobStacks);
-        PluginCommand pluginCommand = getCommand("miraspawners");
+        PluginCommand pluginCommand = getCommand("valkyriaspawners");
         if (pluginCommand == null) {
             core.modules().setHealth(this, ModuleHealth.UNHEALTHY, "miraspawners command missing from plugin.yml");
             throw new IllegalStateException("miraspawners command missing from plugin.yml");
@@ -70,7 +71,7 @@ public final class MiraSpawnersPlugin extends JavaPlugin {
 
         core.modules().setHealth(this, ModuleHealth.HEALTHY,
                 "Spawner stacking, normal player-range activation, MiraLoaders off-player spawning, multiplier-aware mob stacking, efficiency analytics and faction analytics ready");
-        getLogger().info("MiraSpawners v" + getPluginMeta().getVersion() + " enabled.");
+        getLogger().info("ValkyriaSpawners v" + getPluginMeta().getVersion() + " enabled.");
     }
 
     @Override

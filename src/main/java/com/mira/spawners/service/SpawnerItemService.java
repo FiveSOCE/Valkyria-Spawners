@@ -31,8 +31,8 @@ public final class SpawnerItemService {
 
     public SpawnerItemService(MiraSpawnersPlugin plugin) {
         this.plugin = plugin;
-        this.mobTypeKey = new NamespacedKey(plugin, "spawner_mob_type");
-        this.legacyStackSizeKey = new NamespacedKey(plugin, "spawner_item_stack_size");
+        this.mobTypeKey = new NamespacedKey("miraspawners", "spawner_mob_type");
+        this.legacyStackSizeKey = new NamespacedKey("miraspawners", "spawner_item_stack_size");
     }
 
     /**

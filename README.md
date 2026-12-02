@@ -1,4 +1,4 @@
-# MiraSpawners
+# ValkyriaSpawners
 
 MiraSpawners is the stacked-spawner and mob-farming layer for the Mira Paper server suite. It provides typed Silk Touch spawners, placed spawner stacks, mob stacking, spawn-policy controls and spawner efficiency/faction analytics.
 
@@ -6,15 +6,24 @@ MiraSpawners is the stacked-spawner and mob-farming layer for the Mira Paper ser
 
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
-| **Paper 1.18.2** | 17 | `MiraSpawners_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Spawners/releases/download/dev-1.18.2/MiraSpawners_1.18.2.jar) |
-| **Paper 1.21.11–26.2** | Java 21 baseline; Paper 26.2 may require Java 25 | `MiraSpawners_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Spawners/releases/download/compat-modern-1.21.11-26.2/MiraSpawners_1.21.11-26.2.jar) |
+| **Paper 1.18.2** | 17 | `MiraSpawners_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Spawners/releases/download/dev-1.18.2/MiraSpawners_1.18.2.jar) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaSpawners_1.21.11-26.3.jar` | [Modern releases — CI pending](https://github.com/FiveSOCE/Valkyria-Spawners/releases) |
 
 
-**Build status:** Download links above identify published version-specific artifacts where available. Where only GitHub Actions or Releases is listed, a direct version-specific JAR has not been verified. Compilation does not establish in-game compatibility; intermediate versions 1.19–1.21.10 are not verified unless specifically documented.
+**Build status:** ValkyriaSpawners rebranded modern JAR is waiting on CI compilation and release asset verification. Original 1.18.2 Mira JAR remains unchanged. In-game migration testing is outstanding.
 
 **Installation:** Back up the plugin's data directory, remove older copies of this plugin and install only the JAR matching your server version. Never install both builds together.
 
-[Legacy source](https://github.com/FiveSOCE/Mira-Spawners/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Spawners) · [All releases](https://github.com/FiveSOCE/Mira-Spawners/releases)
+[Legacy source](https://github.com/FiveSOCE/Valkyria-Spawners/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Valkyria-Spawners) · [All releases](https://github.com/FiveSOCE/Valkyria-Spawners/releases)
+
+## Project Valkyria migration
+
+The modern plugin identity is **ValkyriaSpawners**, with `provides: [MiraSpawners]` for dependent plugins not yet migrated. Its new Java entrypoint lives under `com.valkyria` while original `com.mira` API classes remain available as a compatibility bridge.
+
+- Missing files are copied from `plugins/MiraSpawners/` to `plugins/ValkyriaSpawners/` on first startup; existing destination files are never overwritten and the legacy folder is kept for rollback.
+- Old permission and command aliases remain available during migration. Server item metadata and external plugin integrations require staging verification before production deployment.
+- Modern release JAR: `ValkyriaSpawners_1.21.11-26.3.jar`. The CI workflow replaces this README's modern download row with a direct asset link only after independently downloading and verifying the published JAR.
+- The original Paper 1.18.2 JAR is a separate legacy build, **not** an internally rebranded Valkyria plugin. Do not run both versions together.
 
 ## Dependencies and setup
 

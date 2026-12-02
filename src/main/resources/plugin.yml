@@ -1,22 +1,23 @@
-name: MiraSpawners
+name: ValkyriaSpawners
+provides: [MiraSpawners]
 version: 0.1.16
-main: com.mira.spawners.MiraSpawnersPlugin
+main: com.valkyria.spawners.ValkyriaSpawnersPlugin
 api-version: '1.21'
 authors: [FiveS]
-description: Stackable spawners and performance-friendly mob stacking for the Mira plugin ecosystem.
+description: Stackable spawners and performance-friendly mob stacking for Project Valkyria.
 depend: [MiraCore]
 softdepend: [MiraLoaders]
 
 commands:
-  miraspawners:
-    description: MiraSpawners administration and diagnostics.
+  valkyriaspawners:
+    description: ValkyriaSpawners administration and diagnostics.
     usage: /miraspawners <help|give|change|stack|info|test|reload>
-    aliases: [mspawners, mspawn]
+    aliases: [miraspawners, mspawners, mspawn]
     permission: miraspawners.admin
 
 permissions:
   miraspawners.admin:
-    description: Allows MiraSpawners administration commands.
+    description: Allows ValkyriaSpawners administration commands.
     default: op
   miraspawners.mine:
     description: Allows Silk Touch harvesting of mob spawners.

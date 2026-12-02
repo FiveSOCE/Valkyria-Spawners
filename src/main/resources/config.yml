@@ -4,7 +4,7 @@ spawners:
   natural-spawners-harvestable: true
   protect-from-explosions: true
 
-  # Baseline spawner behavior when there is no active fueled MiraLoader.
+  # Baseline spawner behavior when there is no active fueled ValkyriaLoader.
   # Old builds used 0 here internally; v0.1.16 repairs those persisted values.
   required-player-range: 16
   max-nearby-entities: 6
@@ -23,7 +23,7 @@ mobs:
   lava-stack-kill: true
 
   # Natural/unmanaged hostile spawning can be blocked while physical spawners,
-  # Mira-managed spawners, command spawns and intentional plugin spawns remain valid.
+  # Valkyria-managed spawners, command spawns and intentional plugin spawns remain valid.
   block-non-spawner-hostiles: true
 
   # These mobs are disabled completely, including spawners, eggs,

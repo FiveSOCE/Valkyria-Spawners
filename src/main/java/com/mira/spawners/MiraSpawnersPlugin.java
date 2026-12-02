@@ -39,7 +39,7 @@ public class MiraSpawnersPlugin extends JavaPlugin {
         mobSpawnPolicy = new MobSpawnPolicyService(this, mobStacks);
         analytics = new SpawnerAnalyticsService(this);
         activation = new SpawnerActivationService(this, spawnerData);
-        splitAmountKey = new NamespacedKey(this, "split_amount");
+        splitAmountKey = new NamespacedKey("miraspawners", "split_amount");
         api = new MiraSpawnersApiImpl(this, spawnerItems, mobStacks);
         SpawnerSplitGui splitGui = new SpawnerSplitGui(this, spawnerData, spawnerItems);
 

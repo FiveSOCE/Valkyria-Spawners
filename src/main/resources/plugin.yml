@@ -11,7 +11,7 @@ softdepend: [MiraLoaders]
 commands:
   valkyriaspawners:
     description: ValkyriaSpawners administration and diagnostics.
-    usage: /miraspawners <help|give|change|stack|info|test|reload>
+    usage: /valkyriaspawners <help|give|change|stack|info|test|reload>
     aliases: [miraspawners, mspawners, mspawn]
     permission: miraspawners.admin
 
@@ -28,3 +28,23 @@ permissions:
   miraspawners.inspect:
     description: Allows left-click inspection of spawner stack sizes.
     default: true
+  valkyriaspawners.admin:
+    description: Valkyria compatibility alias for miraspawners.admin.
+    default: op
+    children:
+      miraspawners.admin: true
+  valkyriaspawners.mine:
+    description: Valkyria compatibility alias for miraspawners.mine.
+    default: true
+    children:
+      miraspawners.mine: true
+  valkyriaspawners.stack:
+    description: Valkyria compatibility alias for miraspawners.stack.
+    default: true
+    children:
+      miraspawners.stack: true
+  valkyriaspawners.inspect:
+    description: Valkyria compatibility alias for miraspawners.inspect.
+    default: true
+    children:
+      miraspawners.inspect: true

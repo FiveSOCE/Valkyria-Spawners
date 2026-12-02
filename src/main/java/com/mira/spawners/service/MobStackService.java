@@ -37,8 +37,8 @@ public final class MobStackService {
     public MobStackService(MiraSpawnersPlugin plugin, SpawnerDataService spawnerData) {
         this.plugin = plugin;
         this.spawnerData = spawnerData;
-        this.managedKey = new NamespacedKey(plugin, "managed_mob");
-        this.stackSizeKey = new NamespacedKey(plugin, "mob_stack_size");
+        this.managedKey = new NamespacedKey("miraspawners", "managed_mob");
+        this.stackSizeKey = new NamespacedKey("miraspawners", "mob_stack_size");
     }
 
     public void handleSpawnerSpawn(SpawnerSpawnEvent event) {

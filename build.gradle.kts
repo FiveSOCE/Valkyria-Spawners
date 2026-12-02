@@ -5,7 +5,7 @@ plugins {
     java
 }
 
-group = "com.mira"
+group = "com.valkyria"
 version = "0.1.16"
 
 repositories {
@@ -25,7 +25,7 @@ val downloadMiraCore by tasks.registering {
         }
         if (miraCoreJar.exists() && sha256(miraCoreJar) == miraCoreSha256) return@doLast
         miraCoreJar.parentFile.mkdirs()
-        val url = "https://github.com/FiveSOCE/MIra-core/releases/download/v$miraCoreVersion/MiraCore-$miraCoreVersion.jar"
+        val url = "https://github.com/FiveSOCE/Valkyria-Core/releases/download/v$miraCoreVersion/MiraCore-$miraCoreVersion.jar"
         URI(url).toURL().openStream().use { input -> miraCoreJar.outputStream().use { output -> input.copyTo(output) } }
         check(sha256(miraCoreJar) == miraCoreSha256) { "Downloaded MiraCore JAR failed SHA-256 verification" }
     }
@@ -52,4 +52,4 @@ tasks.withType<JavaCompile>().configureEach {
 
 tasks.test { useJUnitPlatform() }
 
-tasks.jar { archiveFileName.set("MiraSpawners_1.21.11-26.2.jar") }
+tasks.jar { archiveFileName.set("ValkyriaSpawners_1.21.11-26.3.jar") }

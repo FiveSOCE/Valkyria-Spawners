@@ -154,6 +154,23 @@ public final class SpawnerAnalyticsService {
         return location.getWorld().getUID() + ";" + location.getBlockX() + ";" + location.getBlockY() + ";" + location.getBlockZ();
     }
 
+    public synchronized void resetSeasonalWorlds() throws Exception {
+        var owner=Bukkit.getPluginManager().getPlugin("ValkyriaWorlds");
+        if(!(owner instanceof org.bukkit.plugin.java.JavaPlugin worlds))throw new IllegalStateException("Worlds unavailable");
+        Set<String> ids=new HashSet<>();
+        for(String name:worlds.getConfig().getStringList("worlds")){
+            World w=Bukkit.getWorld(name);
+            if(w==null)throw new IllegalStateException("Unloaded seasonal world "+name);
+            ids.add(w.getUID().toString());
+        }
+        if(ids.isEmpty())throw new IllegalStateException("No seasonal worlds");
+        ConfigurationSection root=yaml.getConfigurationSection("spawners");
+        if(root!=null)for(String key:new ArrayList<>(root.getKeys(false))){
+            if(ids.contains(root.getString(key+".world")))root.set(key,null);
+        }
+        yaml.save(file);
+    }
+
     private void save() {
         try { yaml.save(file); }
         catch (Exception ex) { plugin.getLogger().warning("Could not save spawner-analytics.yml: " + ex.getMessage()); }

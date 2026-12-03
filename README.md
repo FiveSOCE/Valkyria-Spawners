@@ -7,10 +7,10 @@ MiraSpawners is the stacked-spawner and mob-farming layer for the Mira Paper ser
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
 | **Paper 1.18.2** | 17 | `MiraSpawners_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Spawners/releases/download/dev-1.18.2/MiraSpawners_1.18.2.jar) |
-| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaSpawners_1.21.11-26.3.jar` | [Download modern JAR](https://github.com/FiveSOCE/Valkyria-Spawners/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaSpawners_1.21.11-26.3.jar) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaSpawners_1.21.11-26.3.jar` | [Download modern ValkyriaSpawners JAR](https://github.com/FiveSOCE/Valkyria-Spawners/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaSpawners_1.21.11-26.3.jar) |
 
 
-**Build status:** v0.1.17 source pending CI. Download remains the previous published build.
+**Build status:** ValkyriaSpawners passed the configured modern compilation jobs and its correctly named release JAR was downloaded and verified in CI. In-game testing remains outstanding.
 
 **Installation:** Back up the plugin's data directory, remove older copies of this plugin and install only the JAR matching your server version. Never install both builds together.
 

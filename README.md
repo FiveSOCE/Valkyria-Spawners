@@ -10,7 +10,7 @@ MiraSpawners is the stacked-spawner and mob-farming layer for the Mira Paper ser
 | **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaSpawners_1.21.11-26.3.jar` | [Download modern JAR](https://github.com/FiveSOCE/Valkyria-Spawners/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaSpawners_1.21.11-26.3.jar) |
 
 
-**Build status:** Modern build passed ([CI run 47097212054](https://github.com/FiveSOCE/Valkyria-Spawners/actions/runs/47097212054)), source `f51dec0`. Published JAR SHA-256: `f3ca3cce4ace7e054be1993028c7f320e9c60293c4d2853f511102b3be9583bb`. Live integration testing remains outstanding.
+**Build status:** v0.1.17 source pending CI. Download remains the previous published build.
 
 **Installation:** Back up the plugin's data directory, remove older copies of this plugin and install only the JAR matching your server version. Never install both builds together.
 
@@ -155,6 +155,6 @@ Aliases: `/miraspawners`, `/mspawn`.
 
 ## Seasons integration verification (modern build)
 
-Clears analytics for configured seasonal worlds; physical spawners revert through Worlds restoration.
+v0.1.17 obtains the explicit seasonal world UUID scope from ValkyriaSeasons v0.3.1+. Works in manual and automatic map restoration modes. Only analytics belonging to selected loaded worlds are removed; physical spawners revert through map restoration. Permanent worlds are excluded by the Seasons allowlist. No ValkyriaWorlds dependency in manual mode.
 
 Use only on a disposable staging server until full integration testing passes.

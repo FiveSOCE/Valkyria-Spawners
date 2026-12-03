@@ -1,6 +1,6 @@
 name: ValkyriaSpawners
 provides: [MiraSpawners]
-version: 0.1.16
+version: 0.1.17
 main: com.valkyria.spawners.ValkyriaSpawnersPlugin
 api-version: '1.21'
 authors: [FiveS]

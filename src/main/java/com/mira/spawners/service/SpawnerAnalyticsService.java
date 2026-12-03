@@ -154,16 +154,27 @@ public final class SpawnerAnalyticsService {
         return location.getWorld().getUID() + ";" + location.getBlockX() + ";" + location.getBlockY() + ";" + location.getBlockZ();
     }
 
-    public synchronized void resetSeasonalWorlds() throws Exception {
-        var owner=Bukkit.getPluginManager().getPlugin("ValkyriaWorlds");
-        if(!(owner instanceof org.bukkit.plugin.java.JavaPlugin worlds))throw new IllegalStateException("Worlds unavailable");
-        Set<String> ids=new HashSet<>();
-        for(String name:worlds.getConfig().getStringList("worlds")){
-            World w=Bukkit.getWorld(name);
-            if(w==null)throw new IllegalStateException("Unloaded seasonal world "+name);
-            ids.add(w.getUID().toString());
+    public Set<String> seasonalWorldIds(String season) throws Exception {
+        var owner=Bukkit.getPluginManager().getPlugin("ValkyriaSeasons");
+        if(owner==null||!owner.isEnabled())throw new IllegalStateException("ValkyriaSeasons unavailable");
+        Object result;
+        try {
+            result=owner.getClass().getMethod("seasonalWorldIds",String.class).invoke(owner,season);
+        } catch (java.lang.reflect.InvocationTargetException e) {
+            throw new IllegalStateException("Seasonal world scope: "+e.getCause().getMessage(),e.getCause());
         }
-        if(ids.isEmpty())throw new IllegalStateException("No seasonal worlds");
+        if(!(result instanceof Set<?> values)||values.isEmpty())throw new IllegalStateException("No explicit seasonal world scope");
+        Set<String> ids=new HashSet<>();
+        for(Object value:values){
+            UUID id=UUID.fromString(String.valueOf(value));
+            if(Bukkit.getWorld(id)==null)throw new IllegalStateException("Seasonal world not loaded: "+id);
+            ids.add(id.toString());
+        }
+        return Set.copyOf(ids);
+    }
+
+    public synchronized void resetSeasonalWorlds(String season) throws Exception {
+        Set<String> ids=seasonalWorldIds(season);
         ConfigurationSection root=yaml.getConfigurationSection("spawners");
         if(root!=null)for(String key:new ArrayList<>(root.getKeys(false))){
             if(ids.contains(root.getString(key+".world")))root.set(key,null);

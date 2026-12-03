@@ -111,11 +111,10 @@ public class MiraSpawnersPlugin extends JavaPlugin {
     public void validateSeasonReset(String target,String season)throws Exception{
         if(!"SPAWNERS".equals(target)||season==null||!season.matches("[A-Za-z0-9_-]{1,48}")||!org.bukkit.Bukkit.isPrimaryThread()||!getServer().getOnlinePlayers().isEmpty())throw new IllegalStateException("Invalid seasonal reset");
         if(analytics==null)throw new IllegalStateException("Spawner analytics unavailable");
-        var worlds=getServer().getPluginManager().getPlugin("ValkyriaWorlds");
-        if(worlds==null||!worlds.isEnabled())throw new IllegalStateException("Worlds required for physical spawner reset");
+        analytics.seasonalWorldIds(season);
     }
     public void resetSeasonData(String target,String season)throws Exception{
         validateSeasonReset(target,season);
-        analytics.resetSeasonalWorlds();
+        analytics.resetSeasonalWorlds(season);
     }
 }
